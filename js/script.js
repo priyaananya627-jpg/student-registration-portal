@@ -1,6 +1,7 @@
 const form = document.getElementById("registrationForm");
 const successMessage = document.getElementById("successMessage");
 const registrationSection = document.getElementById("registration");
+const studentDetails = document.getElementById("studentDetails");
 
 const homeLink = document.querySelector('.navbar a[href="#home"]');
 const registrationLink = document.querySelector('.navbar a[href="#registration"]');
@@ -12,50 +13,36 @@ const dobInput = document.getElementById("dob");
 
 dobInput.max = new Date().toISOString().split("T")[0];
 
-
-// Show registration page
+// Open registration section
 function openRegistration(target = "registration") {
-
     registrationSection.classList.add("show-registration");
 
     document.getElementById(target).scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
-
 }
 
-
-// Start Registration button
+// Home page button
 startButton.addEventListener("click", function(event) {
-
     event.preventDefault();
     openRegistration();
-
 });
 
-
-// Navigation: Registration
+// Registration navigation
 registrationLink.addEventListener("click", function(event) {
-
     event.preventDefault();
     openRegistration();
-
 });
 
-
-// Navigation: Instructions
+// Instructions navigation
 instructionsLink.addEventListener("click", function(event) {
-
     event.preventDefault();
     openRegistration("instructions");
-
 });
 
-
-// Navigation: Home
+// Home navigation
 homeLink.addEventListener("click", function(event) {
-
     event.preventDefault();
 
     registrationSection.classList.remove("show-registration");
@@ -63,11 +50,59 @@ homeLink.addEventListener("click", function(event) {
     document.getElementById("home").scrollIntoView({
         behavior: "smooth"
     });
-
 });
 
+// Display student details
+function displayStudentDetails() {
 
-// Submit Registration
+    const hobbies = Array.from(
+        document.querySelectorAll('input[name="hobbies"]:checked')
+    ).map(item => item.value).join(", ");
+
+    const gender = document.querySelector(
+        'input[name="gender"]:checked'
+    );
+
+    const details = [
+        ["Full Name", document.getElementById("fullName").value],
+        ["Email Address", document.getElementById("email").value],
+        ["Mobile Number", document.getElementById("mobile").value],
+        ["Date of Birth", document.getElementById("dob").value],
+        ["Gender", gender ? gender.value : "Not specified"],
+        ["Hobbies", hobbies || "Not specified"],
+        ["Previous Qualification", document.getElementById("qualification").value],
+        ["Institution Name", document.getElementById("institution").value],
+        ["Course", document.getElementById("course").selectedOptions[0].text],
+        ["Branch", document.getElementById("branch").value],
+        ["Year of Study", document.getElementById("year").value],
+        ["City", document.getElementById("city").value],
+        ["District", document.getElementById("district").value],
+        ["State", document.getElementById("state").value],
+        ["PIN Code", document.getElementById("pincode").value],
+        ["Complete Address", document.getElementById("address").value]
+    ];
+
+    studentDetails.innerHTML = "";
+
+    details.forEach(function(detail) {
+
+        const row = document.createElement("div");
+        row.className = "detail-row";
+
+        const label = document.createElement("strong");
+        label.textContent = detail[0];
+
+        const value = document.createElement("span");
+        value.textContent = detail[1] || "Not specified";
+
+        row.appendChild(label);
+        row.appendChild(value);
+
+        studentDetails.appendChild(row);
+    });
+}
+
+// Form submission
 form.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -77,6 +112,10 @@ form.addEventListener("submit", function(event) {
         return;
     }
 
+    // Display the entered student details
+    displayStudentDetails();
+
+    // Hide form and display success page
     form.style.display = "none";
     successMessage.style.display = "block";
 
@@ -84,11 +123,9 @@ form.addEventListener("submit", function(event) {
         behavior: "smooth",
         block: "center"
     });
-
 });
 
-
-// Reset button
+// Reset form
 form.addEventListener("reset", function() {
 
     setTimeout(function() {
@@ -97,13 +134,12 @@ form.addEventListener("reset", function() {
 
 });
 
-
 // Register another student
 newRegistrationButton.addEventListener("click", function() {
 
     form.reset();
 
-    form.style.display = "block";
+    form.style.display = "grid";
     successMessage.style.display = "none";
 
     openRegistration();

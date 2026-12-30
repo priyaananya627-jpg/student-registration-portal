@@ -626,3 +626,48 @@ footer {
         gap: 12px;
     }
 }
+/* Student registration success details */
+
+.student-details {
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 15px;
+    padding: 13px 16px;
+    border-bottom: 1px solid #e5eeeb;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.detail-row strong {
+    color: #176b62;
+}
+
+.detail-row span {
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.success-message {
+    display: none;
+    padding: 45px 35px;
+    text-align: center;
+}
+
+.success-message h3 {
+    margin-top: 25px;
+    color: #176b62;
+}
+
+@media (max-width: 600px) {
+    .detail-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}
