@@ -19,7 +19,7 @@
     </nav>
 </header>
 
-<!-- HOME -->
+<!-- HOME PAGE -->
 <section id="home" class="hero">
 
     <div class="hero-content">
@@ -33,7 +33,7 @@
             information before submitting.
         </p>
 
-        <a href="#registration" class="primary-btn">
+        <a href="#registration" class="primary-btn" id="startRegistration">
             Start Registration →
         </a>
     </div>
@@ -48,8 +48,7 @@
 
 </section>
 
-
-<!-- REGISTRATION -->
+<!-- REGISTRATION SECTION -->
 <main id="registration" class="registration-section">
 
     <div class="section-heading">
@@ -65,39 +64,39 @@
             <div class="form-grid">
 
                 <div class="form-group">
-                    <label for="fullName">Full Name <span>*</span></label>
+                    <label for="fullName">Full Name *</label>
                     <input type="text" id="fullName" name="fullName"
                            placeholder="Enter your full name"
                            pattern="[A-Za-z ]+" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Email Address <span>*</span></label>
+                    <label for="email">Email Address *</label>
                     <input type="email" id="email" name="email"
                            placeholder="example@email.com" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password <span>*</span></label>
+                    <label for="password">Password *</label>
                     <input type="password" id="password" name="password"
                            placeholder="Create a password"
                            minlength="8" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="mobile">Mobile Number <span>*</span></label>
+                    <label for="mobile">Mobile Number *</label>
                     <input type="tel" id="mobile" name="mobile"
                            placeholder="Enter 10-digit mobile number"
                            pattern="[0-9]{10}" maxlength="10" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="dob">Date of Birth <span>*</span></label>
+                    <label for="dob">Date of Birth *</label>
                     <input type="date" id="dob" name="dob" required>
                 </div>
 
                 <div class="form-group">
-                    <label>Gender <span>*</span></label>
+                    <label>Gender *</label>
                     <div class="choice-group">
                         <label><input type="radio" name="gender" value="Female" required> Female</label>
                         <label><input type="radio" name="gender" value="Male"> Male</label>
@@ -116,7 +115,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="qualification">Previous Qualification <span>*</span></label>
+                    <label for="qualification">Previous Qualification *</label>
                     <select id="qualification" name="qualification" required>
                         <option value="">Select Qualification</option>
                         <option value="SSLC">SSLC</option>
@@ -127,13 +126,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="institution">Institution Name <span>*</span></label>
+                    <label for="institution">Institution Name *</label>
                     <input type="text" id="institution" name="institution"
                            placeholder="Enter institution name" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="course">Course <span>*</span></label>
+                    <label for="course">Course *</label>
                     <select id="course" name="course" required>
                         <option value="">Select Course</option>
                         <option value="BE">Bachelor of Engineering</option>
@@ -146,13 +145,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="branch">Branch / Specialization <span>*</span></label>
+                    <label for="branch">Branch / Specialization *</label>
                     <input type="text" id="branch" name="branch"
                            placeholder="Example: Computer Science" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="year">Year of Study <span>*</span></label>
+                    <label for="year">Year of Study *</label>
                     <select id="year" name="year" required>
                         <option value="">Select Year</option>
                         <option value="First Year">First Year</option>
@@ -163,32 +162,32 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="city">City <span>*</span></label>
+                    <label for="city">City *</label>
                     <input type="text" id="city" name="city"
                            placeholder="Enter city" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="district">District <span>*</span></label>
+                    <label for="district">District *</label>
                     <input type="text" id="district" name="district"
                            placeholder="Enter district" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="state">State <span>*</span></label>
+                    <label for="state">State *</label>
                     <input type="text" id="state" name="state"
                            placeholder="Enter state" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="pincode">PIN Code <span>*</span></label>
+                    <label for="pincode">PIN Code *</label>
                     <input type="text" id="pincode" name="pincode"
                            placeholder="Enter 6-digit PIN code"
                            pattern="[0-9]{6}" maxlength="6" required>
                 </div>
 
                 <div class="form-group full-width">
-                    <label for="address">Complete Address <span>*</span></label>
+                    <label for="address">Complete Address *</label>
                     <textarea id="address" name="address" rows="4"
                               placeholder="Enter your complete residential address"
                               required></textarea>
@@ -196,12 +195,9 @@
 
             </div>
 
-
             <!-- INSTRUCTIONS -->
             <div id="instructions" class="instructions-box">
-
                 <h3>Registration Instructions</h3>
-
                 <ul>
                     <li>Enter all information accurately.</li>
                     <li>Fields marked with an asterisk (*) are compulsory.</li>
@@ -209,13 +205,10 @@
                     <li>Check your academic and residential details before submission.</li>
                     <li>Read and accept the declaration before submitting the form.</li>
                 </ul>
-
             </div>
-
 
             <!-- DECLARATION -->
             <div class="declaration-box">
-
                 <h3>Declaration</h3>
 
                 <p>
@@ -232,40 +225,48 @@
                     I agree to the above declaration and confirm
                     that the information provided is correct.
                 </label>
-
             </div>
 
-
-            <!-- BUTTONS -->
+            <!-- FORM BUTTONS -->
             <div class="form-actions">
-
                 <button type="reset" class="reset-btn">Reset</button>
 
                 <button type="submit" class="submit-btn">
                     Submit Registration →
                 </button>
-
             </div>
 
         </form>
 
+        <!-- SUCCESS PAGE -->
+        <div id="successMessage" class="success-message">
 
-        <!-- SUCCESS MESSAGE -->
-     
-<div id="successMessage" class="success-message">
+            <div class="success-icon">✓</div>
 
-    <div class="success-icon">✓</div>
+            <h2>Registration Successful!</h2>
 
-    <h2>Registration Successful!</h2>
+            <p>Your details have been submitted successfully.</p>
 
-    <p>Your details have been submitted successfully.</p>
+            <h3>Student Registration Details</h3>
 
-    <h3>Student Details</h3>
+            <div id="studentDetails" class="student-details"></div>
 
-    <div id="studentDetails" class="student-details"></div>
+            <button type="button" id="newRegistration" class="primary-btn">
+                Register Another Student
+            </button>
 
-    <button type="button" id="newRegistration" class="primary-btn">
-        Register Another Student
-    </button>
+        </div>
 
-</div>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Student Registration Portal. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT CONNECTION -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
